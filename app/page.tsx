@@ -9,15 +9,15 @@ export default function Page() {
   const [name, setName] = useState(''); 
   const [email, setEmail] = useState('');
   const [linkedin, setLinkedin] = useState(''); 
-  const [education, setEducation] = useState([{
+  const [educationList, setEducationList] = useState([{
     id : '1', 
     school : '',
     fromDate : '', 
     toDate : '', 
-    major : '',
+    degree : '',
     gpa : '', 
   }]); 
-  const [exp, setExp] = useState([{
+  const [ExpList, setExpList] = useState([{
     id : '1', 
     company : '', 
     role : '',
@@ -27,58 +27,58 @@ export default function Page() {
 
   // functions
   // Education
-  const addEducation = () => {
+  const addEducationList = () => {
     const newEdu = {
       id : Date.now().toString(),
       school : '',
       fromDate : '', 
       toDate : '', 
-      major : '',
+      degree : '',
       gpa : '', 
     };
-    setEducation([...education, newEdu]); 
+    setEducationList([...educationList, newEdu]); 
   }; 
 
-  const updateEducation = (id : string, field : string, value : string) => {
-    const newEduList = education.map((edu) => {
+  const updateEducationList = (id : string, field : string, value : string) => {
+    const newEduList = educationList.map((edu) => {
       if (edu.id == id) {
         return {...edu, [field] : value}; 
       }
       return edu; 
     })
-    setEducation(newEduList); 
+    setEducationList(newEduList); 
   }; 
 
-  const delEducation = (id : string) => {
-    const newEduList = education.filter((edu) => edu.id !== id); 
-    setEducation(newEduList); 
+  const delEducationList = (id : string) => {
+    const newEduList = educationList.filter((edu) => edu.id !== id); 
+    setEducationList(newEduList); 
   }; 
 
-  // Work Experience 
-  const addExp = () => {
-    const newExp = {
+  // Work ExpListerience 
+  const addExpList = () => {
+    const newExpList = {
       id : Date.now().toString(), 
       company : '', 
       role : '',
       fromDate : '',
       toDate : '', 
     }; 
-    setExp([...exp, newExp]); 
+    setExpList([...ExpList, newExpList]); 
   }; 
 
-  const updateExp = (id : string, field : string, value : string) => {
-    const newExp = exp.map((e) => {
+  const updateExpList = (id : string, field : string, value : string) => {
+    const newExpList = ExpList.map((e) => {
       if (e.id === id) {
         return {...e, [field] : value}; 
       }
       return e; 
     }); 
-    setExp(newExp); 
+    setExpList(newExpList); 
   }; 
 
-  const delExp = (id : string) => {
-    const newExp = exp.filter((e) => e.id !== id); 
-    setExp(newExp); 
+  const delExpList = (id : string) => {
+    const newExpList = ExpList.filter((e) => e.id !== id); 
+    setExpList(newExpList); 
   }; 
 }
 
