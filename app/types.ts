@@ -22,14 +22,12 @@ export interface FormProps {
     linkedin : string;
     setLinkedin : (val : string) => void;
     educationList : Education[]; 
-    setEducationList : () => void; 
     expList : Experience[];
-    setExpList : () => void; 
     addEducationList : () => void;
     updateEducationList : (id : string, field : keyof Education, value : string) => void; 
     delEducationList : (id : string) => void; 
     addExpList : () => void;
-    updateExpList : (id : string, field : keyof Education, value : string) => void; 
+    updateExpList : (id : string, field : keyof Experience, value : string) => void; 
     delExpList : (id : string) => void; 
 }
 

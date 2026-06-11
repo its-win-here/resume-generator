@@ -80,5 +80,26 @@ export default function Page() {
     const newExpList = ExpList.filter((e) => e.id !== id); 
     setExpList(newExpList); 
   }; 
+
+  return (
+    <div>
+      <Form 
+        name={name}
+        setName={setName}
+        email={email}
+        setEmail={setEmail}
+        linkedin={linkedin}
+        setLinkedin={setLinkedin}
+        educationList={educationList}
+        expList={ExpList}
+        addEducationList={addEducationList}
+        updateEducationList={updateEducationList}
+        delEducationList={delEducationList}
+        addExpList={addExpList}
+        updateExpList={updateExpList}
+        delExpList={delExpList}
+      />
+    </div>
+  )
 }
 
