@@ -1,8 +1,10 @@
 'use client'; 
 
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { useReactToPrint } from "react-to-print";
 import Form from "./components/Form"; 
 import Preview from "./components/Preview";
+import Navbar from "./components/Navbar";
 import { Schoolbell } from "next/font/google";
 
 export default function Page() {
@@ -81,24 +83,92 @@ export default function Page() {
     setExpList(newExpList); 
   }; 
 
+  // Navbar Functions
+  const handleReset = () => {
+    if (window.confirm("Do you want to clear all data? This action cannot be undone.")) {
+      setName('');
+      setEmail('');
+      setLinkedin('');
+      setEducationList([{
+        id : crypto.randomUUID(), 
+        school : '',
+        fromDate : '',
+        toDate : '',
+        degree : '',
+        gpa : ''
+      }])
+      setExpList([{
+        id : crypto.randomUUID(),
+        company : '',
+        role : '',
+        fromDate : '',
+        toDate : ''
+      }])
+    }
+  };
+
+  const resumeRef = useRef<HTMLDivElement>(null);
+
+  const handlePrint = useReactToPrint({
+    contentRef: resumeRef, 
+    documentTitle: `${name ? name.replace(/\s+/g, '_') : 'My'}_Resume`,
+  });
+
+  const handleDownloadPdf = () => {
+    handlePrint();
+  };
+
   return (
-    <div>
-      <Form 
-        name={name}
-        setName={setName}
-        email={email}
-        setEmail={setEmail}
-        linkedin={linkedin}
-        setLinkedin={setLinkedin}
-        educationList={educationList}
-        expList={ExpList}
-        addEducationList={addEducationList}
-        updateEducationList={updateEducationList}
-        delEducationList={delEducationList}
-        addExpList={addExpList}
-        updateExpList={updateExpList}
-        delExpList={delExpList}
-      />
+    <div
+      style={{
+        display:'flex',
+        width:'100vw',
+        height:'100vh',
+        overflow:'hidden'
+      }}
+    >
+
+      <div style={{flex:'1', overflowY:'auto'}} >
+        <div ref={resumeRef}>
+          <Preview 
+            name={name}
+            email={email}
+            linkedin={linkedin}
+            educationList={educationList}
+            expList={ExpList}
+          />
+        </div>
+      </div>
+
+      <div style={{
+          flex:'1', 
+          display:'flex',
+          flexDirection:'column'
+        }}
+      >
+        <Navbar 
+          handleReset={handleReset}
+          handleDownloadPDF={handleDownloadPdf}
+        />
+        <div style={{overflowY:'auto', flex:'1'}}>
+          <Form 
+            name={name}
+            setName={setName}
+            email={email}
+            setEmail={setEmail}
+            linkedin={linkedin}
+            setLinkedin={setLinkedin}
+            educationList={educationList}
+            expList={ExpList}
+            addEducationList={addEducationList}
+            updateEducationList={updateEducationList}
+            delEducationList={delEducationList}
+            addExpList={addExpList}
+            updateExpList={updateExpList}
+            delExpList={delExpList}
+          />
+        </div>
+      </div>
     </div>
   )
 }

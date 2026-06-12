@@ -38,3 +38,8 @@ export interface PreviewProps {
     educationList : Education[];
     expList : Experience[]; 
 }
+
+export interface NavbarProps {
+    handleReset : () => void;
+    handleDownloadPDF : () => void;
+}

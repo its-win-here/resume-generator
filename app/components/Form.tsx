@@ -20,8 +20,6 @@ export default function Form({
 } : FormProps) {
     return (
         <div style={{padding: '24px', display: 'flex', flexDirection: 'column', gap: '24px'}}>
-            <h2>Resuduilder</h2>
-
             {/* personal details */}
             <div style={{padding: '12px', display: 'flex', flexDirection: 'column', gap: '16px'}}>
                 <h3>Personal Details</h3>
@@ -113,7 +111,7 @@ export default function Form({
                             />
 
                             {
-                                educationList.length > 1 && (
+                                educationList.length > 0 && (
                                     <button
                                         type='button'
                                         onClick={() => delEducationList(edu.id)}
@@ -188,7 +186,7 @@ export default function Form({
                             />
 
                             {
-                                expList.length > 1 && (
+                                expList.length > 0 && (
                                     <button
                                         type='button'
                                         onClick={(e) => delExpList(exp.id)}
